@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oris Competitive Battlecard — April 2026</title>
+<style>
+:root {
+  --bg-primary: #080b12;
+  --bg-elevated: #0d1117;
+  --bg-surface: #141a24;
+  --bg-hover: #1a2235;
+  --bg-card: #111827;
+  --border: rgba(255,255,255,0.08);
+  --border-bright: rgba(255,255,255,0.14);
+  --text-primary: #f0f4ff;
+  --text-secondary: rgba(240,244,255,0.65);
+  --text-muted: rgba(240,244,255,0.38);
+  --accent: #6366f1;
+  --accent-dim: rgba(99,102,241,0.15);
+  --accent-border: rgba(99,102,241,0.35);
+  --win: #10b981;
+  --win-dim: rgba(16,185,129,0.12);
+  --lose: #ef4444;
+  --lose-dim: rgba(239,68,68,0.12);
+  --warn: #f59e0b;
+  --warn-dim: rgba(245,158,11,0.12);
+  --neutral: rgba(255,255,255,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  padding: 32px 40px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-left h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.header-left .sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.header-badge {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+/* Tab Nav */
+.tab-nav {
+  display: flex;
+  gap: 2px;
+  padding: 16px 40px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+  font-family: inherit;
+}
+.tab-btn:hover { color: var(--text-secondary); }
+.tab-btn.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
+}
+
+/* Tab Pane */
+.tab-pane { display: none; padding: 32px 40px 60px; }
+.tab-pane.active { display: block; }
+
+/* Section titles */
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+/* Comparison Matrix */
+.matrix-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.matrix-table th {
+  background: var(--bg-surface);
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.matrix-table th:first-child { text-align: left; }
+.matrix-table th.oris-col {
+  color: var(--accent);
+  background: rgba(99,102,241,0.08);
+}
+.matrix-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  text-align: center;
+  font-size: 13px;
+}
+.matrix-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.matrix-table td.oris-col {
+  background: rgba(99,102,241,0.05);
+}
+.matrix-table tr:last-child td { border-bottom: none; }
+.matrix-table tr:hover td { background: var(--bg-hover); }
+.matrix-table tr:hover td.oris-col { background: rgba(99,102,241,0.1); }
+
+.dot-win  { color: var(--win);  font-size: 18px; }
+.dot-lose { color: var(--lose); font-size: 18px; }
+.dot-part { color: var(--warn); font-size: 18px; }
+.dot-na   { color: var(--text-muted); font-size: 14px; }
+
+.cat-divider td {
+  background: var(--bg-surface) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 7px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Quick win/loss cards */
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.wl-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+.wl-card h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+.wl-card .win-badge {
+  display: inline-block;
+  background: var(--win-dim);
+  color: var(--win);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.wl-card .lose-badge {
+  display: inline-block;
+  background: var(--lose-dim);
+  color: var(--lose);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.wl-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wl-card ul li {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding-left: 12px;
+  position: relative;
+}
+.wl-card ul li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+/* Competitor page */
+.comp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 900px) { .comp-grid { grid-template-columns: 1fr; } }
+
+.comp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.comp-card h3 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.comp-card h3 .badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+}
+.badge-win  { background: var(--win-dim);  color: var(--win); }
+.badge-lose { background: var(--lose-dim); color: var(--lose); }
+.badge-warn { background: var(--warn-dim); color: var(--warn); }
+
+.kv-list { display: flex; flex-direction: column; gap: 8px; }
+.kv-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 10px;
+  font-size: 12px;
+}
+.kv-row .k { color: var(--text-muted); font-weight: 500; }
+.kv-row .v { color: var(--text-secondary); }
+
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag {
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Talk tracks */
+.tracks { display: flex; flex-direction: column; gap: 12px; }
+.track {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.track-header {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+.track-header:hover { background: var(--bg-hover); }
+.track-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.track-scenario {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.track-body {
+  padding: 0 18px 16px;
+  display: none;
+  border-top: 1px solid var(--border);
+}
+.track-body.open { display: block; padding-top: 14px; }
+.track-body p { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.track-body strong { color: var(--text-primary); }
+
+/* Landmines */
+.landmines { display: flex; flex-direction: column; gap: 8px; }
+.landmine {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--warn);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.landmine::before {
+  content: 'Q: ';
+  color: var(--warn);
+  font-weight: 700;
+}
+
+/* Objections */
+.objections { display: flex; flex-direction: column; gap: 10px; }
+.obj-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.obj-q {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-hover);
+  border-bottom: 1px solid var(--border);
+}
+.obj-a {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Protocol war section */
+.protocol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.protocol-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.protocol-card .proto-name {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.protocol-card .proto-owner {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.protocol-card .proto-detail {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Spacing helpers */
+.mt8  { margin-top: 8px; }
+.mt16 { margin-top: 16px; }
+.mt24 { margin-top: 24px; }
+.mt32 { margin-top: 32px; }
+.mb12 { margin-bottom: 12px; }
+.mb20 { margin-bottom: 20px; }
+
+/* Full width card */
+.full-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+/* Header meta row */
+.comp-meta {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+@media (max-width: 800px) { .comp-meta { grid-template-columns: repeat(3, 1fr); } }
+.meta-item .label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.meta-item .value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chevron { transition: transform 0.2s; color: var(--text-muted); }
+.chevron.open { transform: rotate(180deg); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Oris — Competitive Battlecard</h1>
+    <div class="sub">Agentic Payment Infrastructure · April 2026 · Internal Use Only</div>
+  </div>
+  <div class="header-badge">CONFIDENTIAL</div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('matrix')">Comparison Matrix</button>
+  <button class="tab-btn" onclick="showTab('skyfire')">Skyfire</button>
+  <button class="tab-btn" onclick="showTab('coinbase')">Coinbase AgentKit</button>
+  <button class="tab-btn" onclick="showTab('stripe')">Stripe</button>
+  <button class="tab-btn" onclick="showTab('payman')">Payman AI</button>
+  <button class="tab-btn" onclick="showTab('nekuda')">Nekuda</button>
+  <button class="tab-btn" onclick="showTab('lit')">Lit / Crossmint</button>
+  <button class="tab-btn" onclick="showTab('protocols')">Protocol Wars</button>
+</div>
+
+<!-- ============================= MATRIX ============================= -->
+<div id="tab-matrix" class="tab-pane active">
+
+  <div class="section-title mb12">Head-to-Head Feature Comparison</div>
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th style="width:220px">Capability</th>
+        <th class="oris-col">Oris</th>
+        <th>Skyfire</th>
+        <th>Coinbase</th>
+        <th>Stripe</th>
+        <th>Payman</th>
+        <th>Nekuda</th>
+        <th>Lit Protocol</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="cat-divider"><td colspan="8">Agent Identity &amp; Compliance</td></tr>
+      <tr>
+        <td>KYA / Agent Identity Verification</td>
+        <td class="oris-col"><span class="dot-win">●</span> State machine + EAS attestation</td>
+        <td><span class="dot-win">●</span> KYAPay JWT protocol</td>
+        <td><span class="dot-part">◐</span> x402 + World ID</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-part">◐</span> KYB/AML</td>
+        <td><span class="dot-part">◐</span> Mandates layer</td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>On-chain Attestation (EAS)</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>DID (Decentralized Identifier) per Agent</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-part">◐</span></td>
+      </tr>
+      <tr>
+        <td>Sanctions Screening (pre-TX)</td>
+        <td class="oris-col"><span class="dot-win">●</span> Sync &lt;100ms, fail-closed</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-part">◐</span> AML layer</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>Behavioral Risk Scoring</td>
+        <td class="oris-col"><span class="dot-win">●</span> Glass Risk Motor + Veris</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>Flash-Loan / Intra-Block Shield</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>Anomaly Detection + Auto-Suspend</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+
+      <tr class="cat-divider"><td colspan="8">Spending Policy &amp; Controls</td></tr>
+      <tr>
+        <td>Programmable Spending Policies</td>
+        <td class="oris-col"><span class="dot-win">●</span> 6 rule types, &lt;10ms eval</td>
+        <td><span class="dot-part">◐</span> Per-TX + time limits</td>
+        <td><span class="dot-part">◐</span> Session caps, per-TX</td>
+        <td><span class="dot-part">◐</span> SPT scoped tokens</td>
+        <td><span class="dot-part">◐</span> Budget limits</td>
+        <td><span class="dot-part">◐</span> Agentic Mandates</td>
+        <td><span class="dot-part">◐</span> Policy + abilities</td>
+      </tr>
+      <tr>
+        <td>Velocity Limits (hourly/daily/weekly)</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-part">◐</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-part">◐</span></td>
+      </tr>
+      <tr>
+        <td>Counterparty Whitelist / Blacklist</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-part">◐</span></td>
+        <td><span class="dot-part">◐</span></td>
+      </tr>
+      <tr>
+        <td>Human Escalation / Approval Flow</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-win">●</span> Just-in-time decisioning</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-win">●</span></td>
+      </tr>
+      <tr>
+        <td>Double-Spend Prevention (ACID)</td>
+        <td class="oris-col"><span class="dot-win">●</span> SELECT FOR UPDATE isolation</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+
+      <tr class="cat-divider"><td colspan="8">Wallet Infrastructure</td></tr>
+      <tr>
+        <td>Smart Account (ERC-4337)</td>
+        <td class="oris-col"><span class="dot-win">●</span> OrisSmartAccount</td>
+        <td><span class="dot-part">◐</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>One Agent, One Address (cross-chain)</td>
+        <td class="oris-col"><span class="dot-win">●</span> MPC key reuse across EVM</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-na">—</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>BYOK (Key Management Provider)</td>
+        <td class="oris-col"><span class="dot-win">●</span> Turnkey, Fireblocks, Circle</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-na">—</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-win">●</span> MPC nodes</td>
+      </tr>
+      <tr>
+        <td>Solana Support</td>
+        <td class="oris-col"><span class="dot-win">●</span> PDA multisig / Squads</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-na">—</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>Number of Chains</td>
+        <td class="oris-col">9 (8 EVM + Solana)</td>
+        <td>Base + limited</td>
+        <td>EVM + Solana</td>
+        <td>Base (x402)</td>
+        <td>EVM + fiat</td>
+        <td>EVM</td>
+        <td>Multi-EVM</td>
+      </tr>
+      <tr>
+        <td>Sandbox Mode (pre-funded wallets)</td>
+        <td class="oris-col"><span class="dot-win">●</span> 10K USDC, no Veris calls</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+
+      <tr class="cat-divider"><td colspan="8">Payment Rails &amp; Stablecoins</td></tr>
+      <tr>
+        <td>Stablecoin Support</td>
+        <td class="oris-col">USDC, USDT, EURC</td>
+        <td>USDC (Base)</td>
+        <td>USDC</td>
+        <td>USDC (Base)</td>
+        <td>USDC, USDT</td>
+        <td>Card tokens</td>
+        <td>USDC, ETH</td>
+      </tr>
+      <tr>
+        <td>Fiat On/Off Ramp</td>
+        <td class="oris-col"><span class="dot-win">●</span> Plaid + Stripe</td>
+        <td><span class="dot-win">●</span> ACH, wire, card</td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-win">●</span> Native</td>
+        <td><span class="dot-win">●</span> Multi-rail</td>
+        <td><span class="dot-win">●</span> Card delegation</td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>Micropayments Router</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-win">●</span> x402</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+
+      <tr class="cat-divider"><td colspan="8">Developer Experience</td></tr>
+      <tr>
+        <td>SDK (Python)</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-part">◐</span></td>
+        <td><span class="dot-win">●</span></td>
+      </tr>
+      <tr>
+        <td>MCP Server (agent-native)</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-win">●</span></td>
+        <td><span class="dot-part">◐</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>White-Label Support</td>
+        <td class="oris-col"><span class="dot-win">●</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+      </tr>
+      <tr>
+        <td>Open Source</td>
+        <td class="oris-col"><span class="dot-lose">○</span></td>
+        <td><span class="dot-part">◐</span> KYAPay protocol</td>
+        <td><span class="dot-win">●</span> GitHub</td>
+        <td><span class="dot-part">◐</span> Toolkit OSS</td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-lose">○</span></td>
+        <td><span class="dot-part">◐</span></td>
+      </tr>
+
+      <tr class="cat-divider"><td colspan="8">Funding &amp; Market</td></tr>
+      <tr>
+        <td>Total Funding Raised</td>
+        <td class="oris-col">Fluxa Ventures (bootstrapped)</td>
+        <td>$9.5M (a16z + Coinbase)</td>
+        <td>Coinbase (public)</td>
+        <td>Public (Stripe)</td>
+        <td>$13.8M (Coinbase, Boost)</td>
+        <td>$5M (Madrona, Amex, Visa)</td>
+        <td>Undisclosed</td>
+      </tr>
+      <tr>
+        <td>Primary Target</td>
+        <td class="oris-col">Enterprise AI teams, fintechs</td>
+        <td>Enterprise + consumer</td>
+        <td>Developers (free)</td>
+        <td>Merchants</td>
+        <td>Banks, UK/EU</td>
+        <td>Consumer e-commerce</td>
+        <td>DeFi / crypto-native</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-title mt32 mb12">When Oris Wins — When Oris Loses</div>
+  <div class="wl-grid">
+    <div class="wl-card">
+      <h4>vs. Skyfire</h4>
+      <div class="win-badge">ORIS WINS</div>
+      <ul>
+        <li>Deeper compliance stack: pre-screen, post-screen, behavioral risk, auto-suspend</li>
+        <li>ACID double-spend protection at the DB layer</li>
+        <li>BYOK flexibility — developer brings Turnkey, Fireblocks, or Circle</li>
+        <li>On-chain EAS attestation for cryptographic trust</li>
+      </ul>
+      <div class="lose-badge mt8">SKYFIRE WINS</div>
+      <ul>
+        <li>Open KYAPay protocol — ecosystem lock-in via open standard</li>
+        <li>F5 + Visa partnerships for enterprise bot traffic routing</li>
+        <li>OAuth2/OIDC compatibility with existing auth infrastructure</li>
+        <li>No-code wallet creation for non-developer buyers</li>
+      </ul>
+    </div>
+    <div class="wl-card">
+      <h4>vs. Coinbase AgentKit</h4>
+      <div class="win-badge">ORIS WINS</div>
+      <ul>
+        <li>Compliance layer — Coinbase has zero sanctions screening or AML</li>
+        <li>KYA state machine with audit trail and regulatory posture</li>
+        <li>Policy engine (velocity, counterparty, category) vs. simple session caps</li>
+        <li>Enterprise BYOK key management vs. Coinbase-custodied only</li>
+      </ul>
+      <div class="lose-badge mt8">COINBASE WINS</div>
+      <ul>
+        <li>Free and open source — zero barrier to start</li>
+        <li>x402 protocol traction (50M+ transactions)</li>
+        <li>OpenAI Agents SDK native integration</li>
+        <li>Coinbase brand trust and distribution</li>
+      </ul>
+    </div>
+    <div class="wl-card">
+      <h4>vs. Stripe</h4>
+      <div class="win-badge">ORIS WINS</div>
+      <ul>
+        <li>Crypto-native: stablecoin settlement, multi-chain execution</li>
+        <li>Full compliance stack for on-chain transactions</li>
+        <li>Agent-first architecture: wallet, KYA, policy from day one</li>
+        <li>BYOK for enterprise key custody requirements</li>
+      </ul>
+      <div class="lose-badge mt8">STRIPE WINS</div>
+      <ul>
+        <li>Dominant fiat rails and merchant relationships</li>
+        <li>Shared Payment Tokens for consumer credential delegation</li>
+        <li>Market trust — every enterprise already has a Stripe account</li>
+        <li>Ecosystem coverage (LangChain, CrewAI, OpenAI, Vercel SDK)</li>
+      </ul>
+    </div>
+    <div class="wl-card">
+      <h4>vs. Payman AI</h4>
+      <div class="win-badge">ORIS WINS</div>
+      <ul>
+        <li>On-chain execution and stablecoin settlement</li>
+        <li>Programmable policy engine (Payman focuses on budget limits)</li>
+        <li>KYA state machine vs. generic KYB/AML compliance</li>
+        <li>Multi-chain (EVM + Solana) vs. limited chain support</li>
+      </ul>
+      <div class="lose-badge mt8">PAYMAN WINS</div>
+      <ul>
+        <li>Multi-rail: fiat (GBP/USD) + crypto in one product</li>
+        <li>Banking core integrations — sells to banks, not just developers</li>
+        <li>UK/EU market familiarity and regulatory positioning</li>
+        <li>$13.8M funding = more runway and enterprise sales resources</li>
+      </ul>
+    </div>
+    <div class="wl-card">
+      <h4>vs. Nekuda</h4>
+      <div class="win-badge">ORIS WINS</div>
+      <ul>
+        <li>Full stack: wallet + policy + compliance + execution</li>
+        <li>Crypto-native settlement (not just card credential delegation)</li>
+        <li>Enterprise BYOK and white-label</li>
+        <li>Behavioral analytics and anomaly detection</li>
+      </ul>
+      <div class="lose-badge mt8">NEKUDA WINS</div>
+      <ul>
+        <li>Visa Ventures backing = direct Visa Intelligent Commerce integration</li>
+        <li>Consumer UX: card credential delegation familiar to end-users</li>
+        <li>Madrona relationship opens enterprise deal flow</li>
+      </ul>
+    </div>
+    <div class="wl-card">
+      <h4>vs. Lit Protocol</h4>
+      <div class="win-badge">ORIS WINS</div>
+      <ul>
+        <li>Full compliance infrastructure — Lit has none</li>
+        <li>Fiat on/off ramp</li>
+        <li>Enterprise BYOK with Fireblocks/Turnkey (institutional-grade)</li>
+        <li>No dependency on decentralized node network (availability risk)</li>
+      </ul>
+      <div class="lose-badge mt8">LIT WINS</div>
+      <ul>
+        <li>Non-custodial, user-controlled — privacy-preserving by design</li>
+        <li>DeFi integration (swap, borrow, bridge policies)</li>
+        <li>Decentralized MPC — no single point of custody failure</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= SKYFIRE ============================= -->
+<div id="tab-skyfire" class="tab-pane">
+  <div class="comp-meta">
+    <div class="meta-item"><div class="label">Founded</div><div class="value">2023</div></div>
+    <div class="meta-item"><div class="label">Funding</div><div class="value">$9.5M</div></div>
+    <div class="meta-item"><div class="label">Investors</div><div class="value">a16z, Coinbase Ventures</div></div>
+    <div class="meta-item"><div class="label">Founders</div><div class="value">Sarhangi, DeWitt</div></div>
+    <div class="meta-item"><div class="label">Status</div><div class="value">Beta exit (Mar 2025)</div></div>
+  </div>
+
+  <div class="comp-grid mb20">
+    <div class="comp-card">
+      <h3>What They Sell</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Core</span><span class="v">Payment rails for AI agents — identity, wallet, transaction execution</span></div>
+        <div class="kv-row"><span class="k">Protocol</span><span class="v">KYAPay — open standard JWT-based agent identity (OAuth2/OIDC compatible)</span></div>
+        <div class="kv-row"><span class="k">Wallets</span><span class="v">Programmatic wallets on signup. Fund via ACH, wire, card, USDC on Base</span></div>
+        <div class="kv-row"><span class="k">Controls</span><span class="v">Per-TX limits, time-window limits, just-in-time human decisioning</span></div>
+        <div class="kv-row"><span class="k">Partnerships</span><span class="v">F5 (enterprise bot defense), Visa Intelligent Commerce, OIDC-compatible</span></div>
+      </div>
+      <div class="tag-list">
+        <span class="tag">Open Protocol</span>
+        <span class="tag">Enterprise</span>
+        <span class="tag">Consumer</span>
+        <span class="tag">JWT / OAuth2</span>
+        <span class="tag">Base</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <h3>Their Positioning</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Headline</span><span class="v">"Payment Rails for AI" — position as the open identity + payment layer</span></div>
+        <div class="kv-row"><span class="k">Angle</span><span class="v">KYAPay as an open standard = ecosystem moat. Build the protocol, own the network</span></div>
+        <div class="kv-row"><span class="k">Target</span><span class="v">Enterprise CISOs (bot defense via F5), enterprise developers, commerce platforms</span></div>
+        <div class="kv-row"><span class="k">ICP</span><span class="v">Large enterprises deploying AI agents at scale who need identity verification + F5 compatibility</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title mb12">Where They Win vs. Where Oris Wins</div>
+  <div class="comp-grid mb20">
+    <div class="comp-card">
+      <h3><span class="badge badge-lose">SKYFIRE STRONGER</span></h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--lose)">●</span> Open KYAPay protocol builds ecosystem network effects — merchants adopt once, all agents benefit</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--lose)">●</span> F5 + Visa partnerships create enterprise distribution that Oris lacks</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--lose)">●</span> OAuth2/OIDC compatibility — drops into existing enterprise auth stacks without friction</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--lose)">●</span> No-code dashboard for setting team-wide policies — sells to non-developer buyers</li>
+      </ul>
+    </div>
+    <div class="comp-card">
+      <h3><span class="badge badge-win">ORIS STRONGER</span></h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--win)">●</span> Full compliance stack: sanctions screening, behavioral risk, post-TX deep analysis via Veris</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--win)">●</span> ACID double-spend prevention — institutional-grade financial integrity guarantee</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--win)">●</span> BYOK key management — enterprise can use Fireblocks or Turnkey, not locked to Skyfire custody</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--win)">●</span> On-chain EAS attestation — cryptographically verifiable KYA level, not just a signed JWT</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--win)">●</span> Multi-chain (9 chains) vs. Skyfire's Base-primary focus</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title mb12">Talk Tracks</div>
+  <div class="tracks">
+    <div class="track">
+      <div class="track-header" onclick="toggleTrack(this)">
+        <div><div class="track-title">They come up early in the evaluation</div><div class="track-scenario">Prospect mentions Skyfire before your first demo</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="track-body">
+        <p>"Skyfire's KYAPay is a solid identity standard — we've read it carefully. The difference is what happens after identity is verified. Skyfire confirms that an agent is who it claims to be. Oris then governs <strong>what that agent is allowed to do</strong>: which counterparties it can pay, at what velocity, in which time windows, with what compliance pre-screening on every transaction. Identity is the front door. Policy enforcement and compliance is the entire building."</p>
+      </div>
+    </div>
+    <div class="track">
+      <div class="track-header" onclick="toggleTrack(this)">
+        <div><div class="track-title">Prospect is in a regulated industry (fintech, bank, insurer)</div><div class="track-scenario">Compliance team is involved in the evaluation</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="track-body">
+        <p>"Skyfire doesn't run sanctions screening on transaction counterparties. They verify the agent's identity, but if that agent sends funds to a sanctioned address, there's no gate. Oris runs synchronous OFAC/SDN pre-screening on every transaction in under 100ms, rejects on match, and emits an immutable audit record. For your compliance team, that's a materially different risk posture."</p>
+      </div>
+    </div>
+    <div class="track">
+      <div class="track-header" onclick="toggleTrack(this)">
+        <div><div class="track-title">Prospect asks about the open protocol angle</div><div class="track-scenario">"Why shouldn't we build on KYAPay directly?"</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="track-body">
+        <p>"KYAPay is an identity attestation protocol — it tells a merchant that an agent is legitimate. It does not give you a policy engine, a compliance stack, a wallet layer, or double-spend protection. Building those yourself on top of an open protocol is a 12-18 month infrastructure project. Oris delivers them as a production-grade service with an SLA."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title mt24 mb12">Landmine Questions</div>
+  <div class="landmines">
+    <div class="landmine">How does Skyfire handle sanctions screening on transaction counterparties — not the agent identity, but the wallet address the agent is paying to?</div>
+    <div class="landmine">If one of our agents exceeds its daily spending limit at 3am, what is Skyfire's automated response? Does it suspend, alert, or reject?</div>
+    <div class="landmine">Our security team requires all private key material to be held in our own Fireblocks vault. Does Skyfire support that, or do they custody the keys?</div>
+    <div class="landmine">Does Skyfire provide an immutable, hash-chained audit log of every KYA state transition for regulatory inspection?</div>
+  </div>
+
+  <div class="section-title mt24 mb12">Common Objections</div>
+  <div class="objections">
+    <div class="obj-item">
+      <div class="obj-q">"Skyfire has a16z backing and Visa partnerships — more credible."</div>
+      <div class="obj-a">Credibility in agentic payments comes from compliance depth, not brand association. Ask Skyfire to walk you through their pre-transaction sanctions screening architecture. The conversation will be brief, because there isn't one. Oris runs that check in under 100ms on every transaction.</div>
+    </div>
+    <div class="obj-item">
+      <div class="obj-q">"KYAPay is an open standard — we want interoperability."</div>
+      <div class="obj-a">Oris supports standard JWT-based agent identity tokens and is compatible with KYAPay attestations as an input. The difference: Oris adds the enforcement layer on top of that identity — policy, compliance, execution, and custody — that KYAPay doesn't cover.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= COINBASE ============================= -->
+<div id="tab-coinbase" class="tab-pane">
+  <div class="comp-meta">
+    <div class="meta-item"><div class="label">Backing</div><div class="value">Coinbase (public)</div></div>
+    <div class="meta-item"><div class="label">Protocol</div><div class="value">x402 (HTTP 402)</div></div>
+    <div class="meta-item"><div class="label">x402 Volume</div><div class="value">50M+ transactions</div></div>
+    <div class="meta-item"><div class="label">Pricing</div><div class="value">Free (CDP platform)</div></div>
+    <div class="meta-item"><div class="label">Open Source</div><div class="value">Yes (GitHub)</div></div>
+  </div>
+
+  <div class="comp-grid mb20">
+    <div class="comp-card">
+      <h3>What They Sell</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Core</span><span class="v">Smart wallet + payment toolkit for AI agents. Developer-first, free entry</span></div>
+        <div class="kv-row"><span class="k">x402</span><span class="v">HTTP 402 payment protocol — API paywalls, micropayments, agent-to-agent payments</span></div>
+        <div class="kv-row"><span class="k">Controls</span><span class="v">Session caps, per-TX size limits. No velocity or counterparty policy</span></div>
+        <div class="kv-row"><span class="k">Integrations</span><span class="v">OpenAI Agents SDK, LangChain, Vercel AI SDK, World ID (human verification)</span></div>
+        <div class="kv-row"><span class="k">Chains</span><span class="v">EVM chains + Solana. Gasless on Base</span></div>
+      </div>
+      <div class="tag-list">
+        <span class="tag">Free</span>
+        <span class="tag">Open Source</span>
+        <span class="tag">x402</span>
+        <span class="tag">OpenAI SDK</span>
+        <span class="tag">Gasless</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <h3>Their Positioning</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Headline</span><span class="v">"Every AI agent deserves a wallet" — developer-first, zero-friction entry</span></div>
+        <div class="kv-row"><span class="k">Angle</span><span class="v">Coinbase distribution + free + open source = become the default agent wallet layer</span></div>
+        <div class="kv-row"><span class="k">ICP</span><span class="v">Solo developers, AI startups, hackathon projects scaling to production</span></div>
+        <div class="kv-row"><span class="k">Risk</span><span class="v">No compliance layer — explicitly not designed for regulated industries</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title mb12">Talk Tracks</div>
+  <div class="tracks">
+    <div class="track">
+      <div class="track-header" onclick="toggleTrack(this)">
+        <div><div class="track-title">"We started with AgentKit — why would we switch?"</div><div class="track-scenario">Prospect is already using Coinbase AgentKit in development</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="track-body">
+        <p>"AgentKit is a great starting point. The gap appears when you move to production: what happens when one of your agents tries to pay a blacklisted address? AgentKit has no gate. What happens when an agent is compromised and starts sending payments at 200 transactions per hour? AgentKit has no velocity policy. What does your compliance team say when they ask for an audit trail? AgentKit has no KYA state machine. Oris is what you add when real money is moving and the compliance team is in the room."</p>
+      </div>
+    </div>
+    <div class="track">
+      <div class="track-header" onclick="toggleTrack(this)">
+        <div><div class="track-title">Prospect asks about x402 protocol compatibility</div><div class="track-scenario">"Can Oris work with x402?"</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="track-body">
+        <p>"x402 is a payment request protocol — it handles the handshake between an agent and an API that wants payment. Oris handles what's inside that handshake: the compliance check, the policy evaluation, and the wallet execution. They operate at different layers. Oris can receive an x402 payment request and process it through its full compliance pipeline before executing."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title mt24 mb12">Landmine Questions</div>
+  <div class="landmines">
+    <div class="landmine">When an agent makes a payment to an address that later appears on an OFAC sanctions list, what does AgentKit's audit trail look like for your compliance team?</div>
+    <div class="landmine">If your enterprise requires private keys to be held in your own Fireblocks vault rather than Coinbase's infrastructure, does AgentKit support that?</div>
+    <div class="landmine">What is the AgentKit response if an agent exceeds $50,000 in payments within one hour — automated suspension or just a logged event?</div>
+  </div>
+</div>
+
+<!-- ============================= STRIPE ============================= -->
+<div id="tab-stripe" class="tab-pane">
+  <div class="comp-meta">
+    <div class="meta-item"><div class="label">Type</div><div class="value">Public company</div></div>
+    <div class="meta-item"><div class="label">Product</div><div class="value">Agentic Commerce Suite</div></div>
+    <div class="meta-item"><div class="label">Token Type</div><div class="value">Shared Payment Token (SPT)</div></div>
+    <div class="meta-item"><div class="label">Frameworks</div><div class="value">OpenAI, LangChain, CrewAI, Vercel</div></div>
+    <div class="meta-item"><div class="label">Crypto Rail</div><div class="value">x402 on Base (USDC)</div></div>
+  </div>
+
+  <div class="comp-grid mb20">
+    <div class="comp-card">
+      <h3>What They Sell</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Core</span><span class="v">Agentic Commerce Suite — make your products discoverable and purchasable by AI agents</span></div>
+        <div class="kv-row"><span class="k">SPT</span><span class="v">Shared Payment Tokens — buyer delegates payment credential to agent (scoped by merchant, time, amount)</span></div>
+        <div class="kv-row"><span class="k">Issuance</span><span class="v">Single-use virtual cards via Stripe Issuing for agent spending</span></div>
+        <div class="kv-row"><span class="k">Crypto</span><span class="v">x402 on Base — charge agents USDC for API access</span></div>
+        <div class="kv-row"><span class="k">Billing</span><span class="v">Usage-based billing for AI products (agents as customers)</span></div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <h3>Their Positioning</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Headline</span><span class="v">"Sell to AI agents" — merchant-first, not agent-infrastructure-first</span></div>
+        <div class="kv-row"><span class="k">Angle</span><span class="v">Stripe's 3M+ merchant network = instant distribution. They go to merchants, not agent builders</span></div>
+        <div class="kv-row"><span class="k">ICP</span><span class="v">SaaS companies monetizing via AI agents, merchants wanting to sell to agent users</span></div>
+        <div class="kv-row"><span class="k">Gap</span><span class="v">Does not build or manage agent wallets. Does not have KYA or compliance infrastructure</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title mb12">Talk Tracks</div>
+  <div class="tracks">
+    <div class="track">
+      <div class="track-header" onclick="toggleTrack(this)">
+        <div><div class="track-title">Prospect has existing Stripe relationship</div><div class="track-scenario">"We already use Stripe — can't we just use their agent toolkit?"</div></div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="track-body">
+        <p>"Stripe's Agentic Commerce Suite is designed for merchants receiving payments from agents, not for organizations deploying agents that make payments. If you're building agents that transact — buying API credits, paying service providers, executing DeFi operations — Stripe doesn't have a wallet layer, a KYA framework, or a compliance pipeline for that use case. Oris and Stripe are complementary: Oris manages the agent's outbound payment infrastructure, Stripe collects the inbound revenue."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title mt24 mb12">Landmine Questions</div>
+  <div class="landmines">
+    <div class="landmine">If your agent needs to pay a counterparty on-chain, not through a Stripe merchant checkout, what does the Stripe Agentic Commerce Suite provide?</div>
+    <div class="landmine">When an agent exceeds a daily spending limit, does Stripe's toolkit suspend the agent automatically or does that require your engineering team to build the logic?</div>
+    <div class="landmine">How does Stripe handle OFAC sanctions screening on counterparty wallet addresses for on-chain agent payments?</div>
+  </div>
+</div>
+
+<!-- ============================= PAYMAN ============================= -->
+<div id="tab-payman" class="tab-pane">
+  <div class="comp-meta">
+    <div class="meta-item"><div class="label">Founded</div><div class="value">2024</div></div>
+    <div class="meta-item"><div class="label">Funding</div><div class="value">$13.8M (3 rounds)</div></div>
+    <div class="meta-item"><div class="label">Investors</div><div class="value">Coinbase Ventures, Boost VC</div></div>
+    <div class="meta-item"><div class="label">HQ</div><div class="value">Durango, US</div></div>
+    <div class="meta-item"><div class="label">Focus</div><div class="value">UK/EU banking + B2B</div></div>
+  </div>
+
+  <div class="comp-grid mb20">
+    <div class="comp-card">
+      <h3>What They Sell</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Core</span><span class="v">Banking rails for AI agents — connects agents to bank APIs and fiat + crypto settlement</span></div>
+        <div class="kv-row"><span class="k">Rails</span><span class="v">Multi-rail: USD/GBP fiat + USDC/USDT crypto in one product</span></div>
+        <div class="kv-row"><span class="k">Compliance</span><span class="v">KYB/AML layer — sells to banks, who then enable their business clients</span></div>
+        <div class="kv-row"><span class="k">Controls</span><span class="v">Isolated agent wallets, budget limits, human oversight</span></div>
+        <div class="kv-row"><span class="k">Model</span><span class="v">B2B SaaS to banks; banks white-label to their business clients</span></div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <h3>Their Positioning</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Headline</span><span class="v">"AI-driven banking infrastructure" — positions as banking middleware, not agent infrastructure</span></div>
+        <div class="kv-row"><span class="k">Angle</span><span class="v">Sell to banks first, reach businesses through the bank relationship. UK/EU regulatory emphasis</span></div>
+        <div class="kv-row"><span class="k">ICP</span><span class="v">UK and EU banks wanting to offer agentic capabilities to business clients</span></div>
+        <div class="kv-row"><span class="k">Gap</span><span class="v">On-chain execution is secondary to fiat rails. No programmable policy engine. No KYA state machine</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title mb12">Landmine Questions</div>
+  <div class="landmines">
+    <div class="landmine">We need agents to pay counterparties on multiple EVM chains and Solana — which chains does Payman support natively?</div>
+    <div class="landmine">If an agent tries to pay a counterparty at 200 transactions per hour, what is Payman's automated enforcement response?</div>
+    <div class="landmine">Our compliance team needs sanctions pre-screening on every transaction counterparty address before execution — does Payman provide that, or does it require us to build it?</div>
+  </div>
+</div>
+
+<!-- ============================= NEKUDA ============================= -->
+<div id="tab-nekuda" class="tab-pane">
+  <div class="comp-meta">
+    <div class="meta-item"><div class="label">Founded</div><div class="value">2024</div></div>
+    <div class="meta-item"><div class="label">Funding</div><div class="value">$5M</div></div>
+    <div class="meta-item"><div class="label">Investors</div><div class="value">Madrona, Amex Ventures, Visa Ventures</div></div>
+    <div class="meta-item"><div class="label">HQ</div><div class="value">New York, NY</div></div>
+    <div class="meta-item"><div class="label">Focus</div><div class="value">Consumer e-commerce agents</div></div>
+  </div>
+
+  <div class="comp-grid mb20">
+    <div class="comp-card">
+      <h3>What They Sell</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Core</span><span class="v">Secure Agent Wallet: delegates consumer payment credentials (card) to AI agents</span></div>
+        <div class="kv-row"><span class="k">Mandates</span><span class="v">Agentic Mandates: intent-based authorization layer — what, under which conditions, with what limits</span></div>
+        <div class="kv-row"><span class="k">Integration</span><span class="v">Visa Intelligent Commerce integration — high auth rates via Visa rails</span></div>
+        <div class="kv-row"><span class="k">Use Case</span><span class="v">Consumer shopping agents completing checkout autonomously on behalf of users</span></div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <h3>Their Positioning</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Angle</span><span class="v">Consumer credential delegation — the user's card, used by their agent, with Visa-level trust</span></div>
+        <div class="kv-row"><span class="k">ICP</span><span class="v">Consumer-facing AI shopping agents (Amazon Buy For Me equivalents)</span></div>
+        <div class="kv-row"><span class="k">Gap</span><span class="v">Not designed for enterprise agent deployment or on-chain stablecoin execution</span></div>
+        <div class="kv-row"><span class="k">Risk</span><span class="v">Visa Ventures = alignment with Visa stack. May be absorbed into VIC ecosystem</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title mb12">Landmine Questions</div>
+  <div class="landmines">
+    <div class="landmine">Our agents need to pay counterparties on Ethereum and Solana using USDC — how does Nekuda handle on-chain execution rather than consumer card delegation?</div>
+    <div class="landmine">If our agents are enterprise-deployed and need to manage organization funds (not consumer cards), does Nekuda's architecture support that model?</div>
+    <div class="landmine">What happens when Visa decides to build Nekuda's mandate functionality natively into Visa Intelligent Commerce — how does Nekuda differentiate then?</div>
+  </div>
+</div>
+
+<!-- ============================= LIT / CROSSMINT ============================= -->
+<div id="tab-lit" class="tab-pane">
+  <div class="comp-grid mb20">
+    <div class="comp-card">
+      <h3>Lit Protocol — Vincent</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Model</span><span class="v">Decentralized MPC — user-controlled, non-custodial agent signing</span></div>
+        <div class="kv-row"><span class="k">Focus</span><span class="v">DeFi/DeFAI — swap, borrow, bridge, yield with policy guardrails</span></div>
+        <div class="kv-row"><span class="k">Policies</span><span class="v">Policy + ability binding at deploy time, enforced at runtime. User-configurable fine-tuning</span></div>
+        <div class="kv-row"><span class="k">Architecture</span><span class="v">MPC nodes in decentralized network — no single custodian point of failure</span></div>
+        <div class="kv-row"><span class="k">2026</span><span class="v">Chipotle rebuild — simpler, cheaper, HTTP-native for AI agents</span></div>
+        <div class="kv-row"><span class="k">Gap</span><span class="v">No fiat rails, no compliance infrastructure, no sanctions screening, no enterprise KYA</span></div>
+      </div>
+      <div class="tag-list">
+        <span class="tag">Non-custodial</span>
+        <span class="tag">DeFi</span>
+        <span class="tag">Decentralized MPC</span>
+        <span class="tag">Crypto-native</span>
+      </div>
+    </div>
+    <div class="comp-card">
+      <h3>Crossmint</h3>
+      <div class="kv-list">
+        <div class="kv-row"><span class="k">Model</span><span class="v">Dual-key wallet (user key + agent TEE key) — chain-agnostic wallet infrastructure</span></div>
+        <div class="kv-row"><span class="k">Chains</span><span class="v">50+ chains — significantly wider chain coverage than Oris (9)</span></div>
+        <div class="kv-row"><span class="k">Gas</span><span class="v">No gas complexity — Crossmint pays chain fees, bills in fiat</span></div>
+        <div class="kv-row"><span class="k">Free Tier</span><span class="v">10K free wallets via console</span></div>
+        <div class="kv-row"><span class="k">Compliance</span><span class="v">Basic compliance tools — not a full KYA/AML pipeline</span></div>
+        <div class="kv-row"><span class="k">Gap</span><span class="v">Wallet infrastructure only — no policy engine, no KYA state machine, no behavioral risk</span></div>
+      </div>
+      <div class="tag-list">
+        <span class="tag">50+ Chains</span>
+        <span class="tag">Gasless</span>
+        <span class="tag">TEE Signing</span>
+        <span class="tag">Enterprise</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title mb12">Oris vs. Lit Protocol</div>
+  <div class="comp-grid">
+    <div class="comp-card">
+      <h3><span class="badge badge-lose">LIT WINS</span></h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--lose)">●</span> Non-custodial — user retains key control at all times</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--lose)">●</span> DeFi-native policy binding (swap/borrow/bridge)</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--lose)">●</span> No single custodian point of failure (decentralized MPC)</li>
+      </ul>
+    </div>
+    <div class="comp-card">
+      <h3><span class="badge badge-win">ORIS WINS</span></h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--win)">●</span> Full AML/sanctions compliance stack — Lit has none</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--win)">●</span> Fiat on/off ramp (Plaid + Stripe)</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--win)">●</span> BYOK with institutional-grade custodians (Fireblocks)</li>
+        <li style="font-size:13px;color:var(--text-secondary);padding-left:12px;position:relative"><span style="position:absolute;left:0;color:var(--win)">●</span> SLA-backed infrastructure vs. decentralized node availability</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PROTOCOL WARS ============================= -->
+<div id="tab-protocols" class="tab-pane">
+  <div class="section-title mb12">The Protocol War: 2026</div>
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px;max-width:700px">Five competing open standards are racing to become the default protocol for AI agent payments. The winner gets ecosystem lock-in. Oris operates at the infrastructure layer above all of them — compatible with whichever standard wins.</p>
+
+  <div class="protocol-grid mb32">
+    <div class="protocol-card">
+      <div class="proto-name">Visa TAP</div>
+      <div class="proto-owner">Visa</div>
+      <div class="proto-detail">Trusted Agent Protocol — cryptographically signed HTTP messages carrying agent intent, consumer recognition, and payment data. 30+ partners. Enterprise-grade, traditional rails.</div>
+    </div>
+    <div class="protocol-card">
+      <div class="proto-name">x402</div>
+      <div class="proto-owner">Coinbase / Base</div>
+      <div class="proto-detail">HTTP 402 payment standard. Machine-to-machine payments for API paywalls and agent micropayments. 50M+ transactions. USDC on Base. Open source.</div>
+    </div>
+    <div class="protocol-card">
+      <div class="proto-name">Stripe SPT</div>
+      <div class="proto-owner">Stripe</div>
+      <div class="proto-detail">Shared Payment Tokens — delegated consumer card credentials scoped by merchant, time, and amount. Fiat-native. Merchant distribution moat.</div>
+    </div>
+    <div class="protocol-card">
+      <div class="proto-name">Google AP2</div>
+      <div class="proto-owner">Google</div>
+      <div class="proto-detail">Agent Payments Protocol — open framework from Google. Published as spec, implementation still early. Potential consumer reach via Google Pay ecosystem.</div>
+    </div>
+    <div class="protocol-card">
+      <div class="proto-name">KYAPay</div>
+      <div class="proto-owner">Skyfire</div>
+      <div class="proto-detail">Open JWT-based identity + payment standard. OAuth2/OIDC compatible. F5 + Visa Intelligent Commerce partnerships. Identity layer, not full payment execution.</div>
+    </div>
+  </div>
+
+  <div class="full-card">
+    <div class="section-title mb12">Oris Position in the Protocol War</div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">Oris does not bet on a single protocol. The protocol layer handles how agents communicate payment intent. Oris handles what happens after that intent is received: compliance screening, policy evaluation, wallet execution, and audit trail.</p>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">This means Oris is protocol-neutral and can sit behind Visa TAP, x402, SPT, or KYAPay. As enterprises integrate multiple protocols to reach different ecosystems, Oris provides a unified compliance and execution layer above the protocol fragmentation.</p>
+    <p style="font-size:13px;color:var(--text-secondary)"><strong style="color:var(--text-primary)">The strategic risk:</strong> If one protocol wins decisively and its owner builds a full compliance stack on top, Oris faces displacement at the infrastructure layer. The mitigation is compliance depth — no protocol owner has the regulatory infrastructure Oris has via the Veris integration.</p>
+  </div>
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleTrack(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+</script>
+</body>
+</html>
